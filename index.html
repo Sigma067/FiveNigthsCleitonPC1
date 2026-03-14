@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cleiton's Lab - Beta</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="audio-trilha" src="musica_tensa.mp3" loop></audio>
+    <audio id="audio-jumpscare" src="gritos.mp3"></audio>
+
+    <div id="game-container">
+        <div id="hud">
+            <div>ENERGIA: <span id="energy-val">100</span>%</div>
+            <div>NOITE: <span id="night-val">1</span></div>
+            <div><span id="clock-val">12</span>:00 AM</div>
+        </div>
+
+        <div id="monitor">
+            <div id="room-label">ESCOLHA UMA CÂMERA</div>
+            <img id="cleiton-sprite" src="cleiton.png" class="hidden">
+            
+            <div id="jumpscare-container" class="hidden shake">
+                <img src="cleiton_jumpscare.png">
+            </div>
+
+            <div id="math-ui" class="hidden">
+                <div id="math-question"></div>
+                <input type="number" id="math-answer">
+                <button onclick="checkMath()">OK</button>
+            </div>
+        </div>
+
+        <div id="controls">
+            <button onclick="changeRoom('lab')">CAM 01 (LAB)</button>
+            <button onclick="changeRoom('biblioteca')">CAM 02 (BIBLIO)</button>
+            <button onclick="changeRoom('corredor')">CAM 03 (CORREDOR)</button>
+            <button id="door-btn" onclick="triggerMathTask()">PORTA</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
